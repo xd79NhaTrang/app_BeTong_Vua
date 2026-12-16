@@ -726,7 +726,6 @@
               <th>Xi măng (bao)</th>
               <th>Cát (thùng 18L)</th>
               <th>Đá 1x2 (thùng 18L)</th>
-              <th>Tỷ lệ Xi : Cát : Đá</th>
             </tr>
           </thead>
           <tbody id="concreteTableBody"></tbody>
@@ -744,7 +743,6 @@
               <th>Mác Vữa</th>
               <th>Xi măng (bao)</th>
               <th>Cát (thùng 18L)</th>
-              <th>Tỷ lệ Xi : Cát</th>
             </tr>
           </thead>
           <tbody id="mortarTableBody"></tbody>
@@ -849,7 +847,6 @@
                 <th>Xi măng (bao)</th>
                 <th>Cát (thùng 18L)</th>
                 <th>Đá 1x2 (thùng 18L)</th>
-                <th>Tỷ lệ Xi : Cát : Đá</th>
                 <th class="no-print" style="width:70px;">Xóa</th>
               </tr>
             </thead>
@@ -858,7 +855,7 @@
         </div>
 
         <p class="note" style="margin-top:10px; font-weight:bold; color:#0f172a;">
-          * Lưu ý công nhân: Đong bằng thùng sơn 18 lít gạt bằng miệng. Giữ đúng tỷ lệ, không tự ý tăng nước làm giảm mác bê tông/vữa.
+          * Đong bằng thùng sơn 18 lít gạt bằng miệng.
         </p>
 
         <div class="print-only-footer">
@@ -1024,7 +1021,6 @@
           <td><strong>${xiVal}</strong> bao</td>
           <td class="val-highlight">${catVal} thùng</td>
           <td class="val-highlight">${daVal} thùng</td>
-          <td>${xiVal} : ${catVal} : ${daVal}</td>
         </tr>
       `;
     }).join('');
@@ -1038,7 +1034,6 @@
           <td class="mac-cell">${item.mac}</td>
           <td><strong>${xiVal}</strong> bao</td>
           <td class="val-highlight">${catVal} thùng</td>
-          <td>${xiVal} : ${catVal}</td>
         </tr>
       `;
     }).join('');
@@ -1187,7 +1182,7 @@
     if (printSheetItems.length === 0) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="8" style="padding:18px; color:#64748b; font-style:italic;">
+          <td colspan="7" style="padding:18px; color:#64748b; font-style:italic;">
             Chưa có cấp phối nào trong phiếu. Hãy bấm "➕ Thêm vào phiếu in" ở phía trên.
           </td>
         </tr>
@@ -1197,7 +1192,6 @@
 
     tbody.innerHTML = printSheetItems.map((item, idx) => {
       const isBt = item.type === 'Bê tông';
-      const ratio = isBt ? `${item.xi} : ${item.cat} : ${item.da}` : `${item.xi} : ${item.cat}`;
       const daCell = isBt ? `<td class="val-highlight">${item.da} thùng</td>` : `<td>—</td>`;
       return `
         <tr>
@@ -1207,7 +1201,6 @@
           <td><strong>${item.xi}</strong> bao</td>
           <td class="val-highlight">${item.cat} thùng</td>
           ${daCell}
-          <td><strong>${ratio}</strong></td>
           <td class="no-print"><button class="btn-del-row" onclick="removePrintItem(${idx})">Xóa</button></td>
         </tr>
       `;
