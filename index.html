@@ -622,15 +622,6 @@
       background: #334155;
     }
 
-    .btn-share-img {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-share-img:hover {
-      background: #1e40af;
-    }
-
     .zalo-preview {
       margin-top: 12px;
       background: #f8fafc;
@@ -835,14 +826,13 @@
       </div>
 
       <div class="actions">
-        <button class="btn btn-export-img" onclick="exportSheetImage(false)">📸 Xuất Ảnh Trắng Đen (Tải về)</button>
-        <button class="btn btn-share-img" onclick="exportSheetImage(true)">📤 Gửi / Chia Sẻ Ảnh (Zalo)</button>
+        <button class="btn btn-export-img" onclick="exportSheetImage()">📸 Xuất Ảnh Trắng Đen (Tải về)</button>
       </div>
 
       <!-- Khung ảnh xem trước trực tiếp trên điện thoại -->
       <div class="exported-img-wrap" id="exportedImgWrap">
         <div class="exported-img-tip">
-          📱 Trên điện thoại (Zalo / iPhone): Nếu máy chưa tự tải, hãy <strong>nhấn giữ vào ảnh bên dưới → chọn "Lưu ảnh"</strong> hoặc <strong>"Gửi cho bạn bè"</strong>.
+          📱 Trên điện thoại: Nếu máy chưa tự tải, hãy <strong>nhấn giữ vào ảnh bên dưới → chọn "Lưu ảnh"</strong>.
         </div>
         <img id="exportedPreviewImg" alt="Phiếu cấp phối công trình trắng đen" />
       </div>
@@ -1180,7 +1170,7 @@
     }).join('');
   }
 
-  /* VẼ CANVAS TÔNG TRẮNG ĐEN CHUẨN IN LASER + HỖ TRỢ TẢI/LƯU TRÊN ĐIỆN THOẠI */
+  /* VẼ CANVAS TÔNG TRẮNG ĐEN CHUẨN IN LASER */
   function buildBlackWhiteCanvas() {
     const projectName = document.getElementById('printProjectName').value.trim();
     const scale = 2; // Độ nét cao 2x
@@ -1199,7 +1189,7 @@
     const ctx = canvas.getContext('2d');
     ctx.scale(scale, scale);
 
-    // 1. Nền trắng tuyệt đối (tiết kiệm mực in trắng đen)
+    // 1. Nền trắng tuyệt đối
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, width, height);
 
@@ -1208,14 +1198,13 @@
     ctx.lineWidth = 3;
     ctx.strokeRect(16, 16, width - 32, height - 32);
 
-    // 3. Tiêu đề phiếu (nền trắng, chữ đen đậm, gạch chân đôi)
+    // 3. Tiêu đề phiếu
     ctx.fillStyle = '#000000';
     ctx.font = 'bold 23px Arial, Helvetica, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('BẢNG TỶ LỆ TRỘN ÁP DỤNG TẠI CÔNG TRÌNH', width / 2, 46);
 
-    // Đường kẻ ngang dưới tiêu đề
     ctx.strokeStyle = '#000000';
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -1243,7 +1232,6 @@
       { label: 'Đá 1x2 (thùng 18L)', w: 184 }
     ];
 
-    // Header của bảng: nền xám rất nhạt (#e5e7eb) để in laser không bị lem đen
     let curX = padX;
     ctx.fillStyle = '#e5e7eb';
     ctx.fillRect(padX, tableStartY, tableW, tableHeaderH);
@@ -1261,7 +1249,6 @@
       curX += col.w;
     });
 
-    // Dòng dữ liệu: nền trắng, chữ đen tuyền cỡ lớn
     printSheetItems.forEach((item, idx) => {
       const y = tableStartY + tableHeaderH + idx * rowH;
       const isBt = item.type === 'Bê tông';
@@ -1295,7 +1282,6 @@
       });
     });
 
-    // Viền bao ngoài bảng đậm
     ctx.strokeStyle = '#000000';
     ctx.lineWidth = 2.5;
     ctx.strokeRect(padX, tableStartY, tableW, tableHeaderH + rowsTotalH);
@@ -1330,19 +1316,7 @@
     };
   }
 
-  function dataURLToBlob(dataURL) {
-    const parts = dataURL.split(';base64,');
-    const contentType = parts[0].split(':')[1];
-    const raw = window.atob(parts[1]);
-    const rawLength = raw.length;
-    const uInt8Array = new Uint8Array(rawLength);
-    for (let i = 0; i < rawLength; ++i) {
-      uInt8Array[i] = raw.charCodeAt(i);
-    }
-    return new Blob([uInt8Array], { type: contentType });
-  }
-
-  async function exportSheetImage(tryShare) {
+  function exportSheetImage() {
     if (printSheetItems.length === 0) {
       showToast('Vui lòng thêm ít nhất 1 cấp phối vào phiếu!');
       return;
@@ -1351,31 +1325,13 @@
     const { canvas, fileName } = buildBlackWhiteCanvas();
     const dataUrl = canvas.toDataURL('image/png');
 
-    // Luôn hiển thị ảnh ngay trên màn hình để điện thoại (Zalo/iPhone) nhấn giữ lưu được ngay
+    // Luôn hiển thị ảnh ngay trên màn hình để điện thoại nhấn giữ lưu được ngay
     const wrap = document.getElementById('exportedImgWrap');
     const previewImg = document.getElementById('exportedPreviewImg');
     previewImg.src = dataUrl;
     wrap.classList.add('active');
 
-    // Nếu bấm nút Chia sẻ trên điện thoại -> gọi hộp thoại Share gốc (gửi thẳng Zalo/Lưu ảnh)
-    if (tryShare && navigator.share) {
-      try {
-        const blob = dataURLToBlob(dataUrl);
-        const file = new File([blob], fileName, { type: 'image/png' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            title: 'Phiếu cấp phối công trình'
-          });
-          showToast('Đã mở chia sẻ ảnh!');
-          return;
-        }
-      } catch (err) {
-        // Nếu người dùng hủy chia sẻ hoặc trình duyệt không hỗ trợ thì rơi xuống bên dưới
-      }
-    }
-
-    // Kích hoạt tải file xuống cho trình duyệt Chrome / Edge / Safari / Máy tính
+    // Kích hoạt tải file xuống cho trình duyệt
     try {
       const link = document.createElement('a');
       link.download = fileName;
