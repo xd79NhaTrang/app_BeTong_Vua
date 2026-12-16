@@ -295,14 +295,9 @@
       padding: 6px 8px;
       border: 1px solid #d97706;
       border-radius: 6px;
-      width: 88px;
+      width: 92px;
       font-weight: bold;
       background: #fff;
-    }
-
-    .inline-inputs input.note-input {
-      width: 100%;
-      min-width: 160px;
     }
 
     .btn-add-sheet {
@@ -786,9 +781,6 @@
               <label>Thùng Đá
                 <input type="number" id="siteBtDa" value="3" step="0.5" min="0" oninput="saveSiteMix()" />
               </label>
-              <label style="flex:1;">Hạng mục áp dụng (tùy chọn)
-                <input type="text" class="note-input" id="siteBtNote" placeholder="VD: Bê tông móng, cột, sàn..." />
-              </label>
             </div>
             <div id="siteBtSummary" style="margin-top:8px; font-weight:bold; color:#1e3a8a; font-size:0.9rem;"></div>
           </div>
@@ -815,9 +807,6 @@
               <label>Thùng Cát
                 <input type="number" id="siteVuaCat" value="5" step="0.5" min="0" oninput="saveSiteMix()" />
               </label>
-              <label style="flex:1;">Hạng mục áp dụng (tùy chọn)
-                <input type="text" class="note-input" id="siteVuaNote" placeholder="VD: Xây tường, tô trát..." />
-              </label>
             </div>
             <div id="siteVuaSummary" style="margin-top:8px; font-weight:bold; color:#1e3a8a; font-size:0.9rem;"></div>
           </div>
@@ -843,7 +832,6 @@
               <tr>
                 <th style="width:45px;">STT</th>
                 <th>Loại & Mác</th>
-                <th>Hạng mục áp dụng</th>
                 <th>Xi măng (bao)</th>
                 <th>Cát (thùng 18L)</th>
                 <th>Đá 1x2 (thùng 18L)</th>
@@ -1084,18 +1072,18 @@
     const btCat = document.getElementById('siteBtCat').value;
     const btDa = document.getElementById('siteBtDa').value;
     document.getElementById('siteBtSummary').textContent =
-      `→ Xem trước: ${btMac} (${btXi} bao xi : ${btCat} cát : ${btDa} đá)`;
+      `→ Xem trước: ${btMac} (${btXi} bao xi, ${btCat} thùng cát, ${btDa} thùng đá)`;
 
     const vuaMac = document.getElementById('siteVuaMac').value;
     const vuaXi = document.getElementById('siteVuaXi').value;
     const vuaCat = document.getElementById('siteVuaCat').value;
     document.getElementById('siteVuaSummary').textContent =
-      `→ Xem trước: ${vuaMac} (${vuaXi} bao xi : ${vuaCat} cát)`;
+      `→ Xem trước: ${vuaMac} (${vuaXi} bao xi, ${vuaCat} thùng cát)`;
   }
 
   /* QUẢN LÝ PHIẾU IN CÔNG TRÌNH */
   function loadPrintSheet() {
-    const savedItems = localStorage.getItem('sitePrintSheet_v1');
+    const savedItems = localStorage.getItem('sitePrintSheet_v2');
     const savedProj = localStorage.getItem('sitePrintProject_v1');
     if (savedProj) {
       document.getElementById('printProjectName').value = savedProj;
@@ -1109,15 +1097,15 @@
     }
     if (printSheetItems.length === 0) {
       printSheetItems = [
-        { type: 'Bê tông', mac: 'MAC 200', note: 'Móng, cột, dầm, sàn', xi: '0.5', cat: '3', da: '3' },
-        { type: 'Vữa', mac: 'MAC 75', note: 'Xây tường, tô trát', xi: '0.5', cat: '5', da: '-' }
+        { type: 'Bê tông', mac: 'MAC 200', xi: '0.5', cat: '3', da: '3' },
+        { type: 'Vữa', mac: 'MAC 75', xi: '0.5', cat: '5', da: '-' }
       ];
     }
     renderPrintSheet();
   }
 
   function savePrintSheet() {
-    localStorage.setItem('sitePrintSheet_v1', JSON.stringify(printSheetItems));
+    localStorage.setItem('sitePrintSheet_v2', JSON.stringify(printSheetItems));
     localStorage.setItem('sitePrintProject_v1', document.getElementById('printProjectName').value);
   }
 
@@ -1126,18 +1114,15 @@
     const xi = document.getElementById('siteBtXi').value;
     const cat = formatNum(parseFloat(document.getElementById('siteBtCat').value) || 0);
     const da = formatNum(parseFloat(document.getElementById('siteBtDa').value) || 0);
-    const note = document.getElementById('siteBtNote').value.trim() || 'Đổ bê tông kết cấu';
 
     printSheetItems.push({
       type: 'Bê tông',
       mac,
-      note,
       xi,
       cat,
       da
     });
 
-    document.getElementById('siteBtNote').value = '';
     savePrintSheet();
     renderPrintSheet();
     showToast(`Đã thêm Bê tông ${mac} vào phiếu in!`);
@@ -1147,18 +1132,15 @@
     const mac = document.getElementById('siteVuaMac').value;
     const xi = document.getElementById('siteVuaXi').value;
     const cat = formatNum(parseFloat(document.getElementById('siteVuaCat').value) || 0);
-    const note = document.getElementById('siteVuaNote').value.trim() || 'Xây tường / Tô trát';
 
     printSheetItems.push({
       type: 'Vữa',
       mac,
-      note,
       xi,
       cat,
       da: '-'
     });
 
-    document.getElementById('siteVuaNote').value = '';
     savePrintSheet();
     renderPrintSheet();
     showToast(`Đã thêm Vữa ${mac} vào phiếu in!`);
@@ -1182,7 +1164,7 @@
     if (printSheetItems.length === 0) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="7" style="padding:18px; color:#64748b; font-style:italic;">
+          <td colspan="6" style="padding:18px; color:#64748b; font-style:italic;">
             Chưa có cấp phối nào trong phiếu. Hãy bấm "➕ Thêm vào phiếu in" ở phía trên.
           </td>
         </tr>
@@ -1197,7 +1179,6 @@
         <tr>
           <td><strong>${idx + 1}</strong></td>
           <td class="mac-cell">${item.type} ${item.mac}</td>
-          <td style="text-align:left; font-weight:bold;">${item.note}</td>
           <td><strong>${item.xi}</strong> bao</td>
           <td class="val-highlight">${item.cat} thùng</td>
           ${daCell}
@@ -1275,14 +1256,14 @@
         catPerBag = sCat / sXi;
         daPerBag = sDa / sXi;
         labelName = `Bê tông ${sMac} (tinh chỉnh)`;
-        ratioText = `${sXi} bao xi : ${sCat} cát : ${sDa} đá`;
+        ratioText = `${sXi} bao xi, ${sCat} thùng cát, ${sDa} thùng đá`;
         item = CONCRETE_DATA.find(x => x.mac === sMac) || CONCRETE_DATA[1];
       } else {
         item = CONCRETE_DATA.find(x => x.id === code);
         catPerBag = item.cat;
         daPerBag = item.da;
         labelName = `Bê tông ${item.mac}`;
-        ratioText = `1 bao xi : ${item.cat} cát : ${item.da} đá`;
+        ratioText = `1 bao xi, ${item.cat} thùng cát, ${item.da} thùng đá`;
       }
 
       if (method === 'norm1776' && code !== 'BT_CUSTOM') {
@@ -1306,13 +1287,13 @@
         const sCat = parseFloat(document.getElementById('siteVuaCat').value) || 0;
         catPerBag = sCat / sXi;
         labelName = `Vữa ${sMac} (tinh chỉnh)`;
-        ratioText = `${sXi} bao xi : ${sCat} cát`;
+        ratioText = `${sXi} bao xi, ${sCat} thùng cát`;
         item = MORTAR_DATA.find(x => x.mac === sMac) || MORTAR_DATA[0];
       } else {
         item = MORTAR_DATA.find(x => x.id === code);
         catPerBag = item.cat;
         labelName = `Vữa xây tô ${item.mac}`;
-        ratioText = `1 bao xi : ${item.cat} cát`;
+        ratioText = `1 bao xi, ${item.cat} thùng cát`;
       }
 
       if (method === 'norm1776' && code !== 'VUA_CUSTOM') {
@@ -1345,7 +1326,7 @@
 
     let msg = `GỌI VẬT TƯ CÔNG TRÌNH:\n`;
     msg += `- Hạng mục: ${labelName} (${vol.toFixed(2)} m³${loss > 0 ? ', đã cộng ' + loss + '% hao hụt' : ''})\n`;
-    msg += `- Tỷ lệ trộn (thùng 18L): ${ratioText}\n`;
+    msg += `- Cấp phối trộn (thùng 18L): ${ratioText}\n`;
     msg += `-------------------------\n`;
     msg += `1. Xi măng: ${xiCeil} bao (50kg)\n`;
     msg += `2. Cát: ${catM3.toFixed(2)} m³\n`;
