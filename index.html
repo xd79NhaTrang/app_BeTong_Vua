@@ -12,6 +12,7 @@
       --accent-light: #fef3c7;
       --success: #059669;
       --success-light: #ecfdf5;
+      --danger: #dc2626;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
@@ -35,6 +36,7 @@
     }
 
     header {
+      position: relative;
       background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
       color: #fff;
       padding: 16px;
@@ -46,11 +48,57 @@
       font-size: 1.25rem;
       letter-spacing: 0.3px;
       margin-bottom: 4px;
+      padding-right: 130px;
+      padding-left: 130px;
     }
 
     header p {
       font-size: 0.85rem;
       opacity: 0.9;
+    }
+
+    /* Nút Về Trang Chủ góc trên cùng bên phải */
+    .btn-home {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.82rem;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+      z-index: 10;
+    }
+
+    .btn-home:hover {
+      background: #fff;
+      color: var(--primary);
+      border-color: #fff;
+    }
+
+    @media (max-width: 720px) {
+      header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 12px;
+      }
+      .btn-home {
+        position: static;
+        align-self: flex-end;
+        margin-bottom: 8px;
+      }
+      header h1 {
+        padding-left: 0;
+        padding-right: 0;
+      }
     }
 
     .container {
@@ -204,7 +252,7 @@
       gap: 12px;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
       .site-edit-grid {
         grid-template-columns: 1fr;
       }
@@ -215,6 +263,9 @@
       background: #fffbeb;
       border-radius: 10px;
       padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .site-box h4 {
@@ -244,9 +295,113 @@
       padding: 6px 8px;
       border: 1px solid #d97706;
       border-radius: 6px;
-      width: 92px;
+      width: 88px;
       font-weight: bold;
       background: #fff;
+    }
+
+    .inline-inputs input.note-input {
+      width: 100%;
+      min-width: 160px;
+    }
+
+    .btn-add-sheet {
+      margin-top: 10px;
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-add-sheet:hover {
+      background: #b45309;
+    }
+
+    /* Print Sheet Preview Box */
+    .print-sheet-box {
+      margin-top: 16px;
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px;
+      background: #fff;
+    }
+
+    .print-sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .print-sheet-header h3 {
+      color: var(--primary);
+      font-size: 1.05rem;
+      text-transform: uppercase;
+    }
+
+    .project-title-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .project-title-row label {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--muted);
+    }
+
+    .project-title-row input {
+      flex: 1;
+      min-width: 200px;
+      padding: 7px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 0.92rem;
+    }
+
+    .btn-del-row {
+      background: #fee2e2;
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-weight: bold;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-del-row:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-clear-all {
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-clear-all:hover {
+      background: #fee2e2;
+      color: var(--danger);
+      border-color: #fca5a5;
     }
 
     /* Calculator Form */
@@ -451,19 +606,31 @@
       opacity: 1;
     }
 
+    .print-only-footer {
+      display: none;
+    }
+
     @media print {
       body {
         background: #fff;
         padding: 0;
+        color: #000;
       }
       header {
         background: #fff !important;
         color: #000 !important;
         border-bottom: 2px solid #000;
         box-shadow: none;
-        padding: 8px 0;
+        padding: 6px 0 10px 0;
       }
-      .tabs, .batch-selector, .actions, .no-print {
+      header h1 {
+        padding: 0;
+      }
+      header p {
+        color: #000;
+        font-size: 0.95rem;
+      }
+      .btn-home, .tabs, .batch-selector, .actions, .no-print, .site-edit-grid, #card-standard-tables {
         display: none !important;
       }
       .tab-panel {
@@ -474,13 +641,49 @@
       }
       .card {
         box-shadow: none;
-        border: 1px solid #000;
-        margin-bottom: 12px;
-        page-break-inside: avoid;
+        border: none;
+        padding: 0;
+        margin: 0;
+      }
+      .print-sheet-box {
+        border: 2px solid #000;
+        margin-top: 10px;
+        padding: 14px;
+      }
+      .print-sheet-header h3 {
+        color: #000 !important;
+        font-size: 1.25rem;
+      }
+      .project-title-row input {
+        border: none;
+        border-bottom: 1px dashed #000;
+        border-radius: 0;
+        font-size: 1.05rem;
+        padding: 2px 4px;
+      }
+      table {
+        font-size: 1.08rem;
+      }
+      th, td {
+        border: 1.5px solid #000 !important;
+        padding: 12px 8px;
+        color: #000 !important;
       }
       th {
         background: #e2e8f0 !important;
         color: #000 !important;
+      }
+      .mac-cell, .val-highlight {
+        background: #fff !important;
+        color: #000 !important;
+        font-size: 1.15rem;
+      }
+      .print-only-footer {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 24px;
+        font-size: 0.95rem;
+        padding: 0 20px;
       }
     }
   </style>
@@ -488,21 +691,22 @@
 <body>
 
 <header>
-  <h1>TRA CỨU MÁC BÊ TÔNG, VỮA & TÍNH VẬT TƯ</h1>
-  <p>Quy đổi thùng sơn 18 lít tại công trường (Mẻ 1 bao hoặc 0.5 bao xi)</p>
+  <a href="https://xd79nhatrang.github.io/Quan-ly-link/" class="btn-home">🏠 VỀ TRANG CHỦ</a>
+  <h1>PHIẾU CẤP PHỐI TRỘN BÊ TÔNG & VỮA TẠI CÔNG TRÌNH</h1>
+  <p>Quy đổi thùng sơn 18 lít (Mẻ 1 bao hoặc 0.5 bao xi măng)</p>
 </header>
 
 <div class="container">
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('lookup', this)">1. Bảng Tỷ Lệ Trộn (Thùng 18L)</button>
+    <button class="tab-btn active" onclick="switchTab('lookup', this)">1. Bảng Tỷ Lệ Trộn & In Phiếu</button>
     <button class="tab-btn" onclick="switchTab('calc', this)">2. Tính Vật Tư Gọi Hàng</button>
   </div>
 
   <!-- TAB 1: TRA CỨU TỶ LỆ TRỘN -->
   <div id="panel-lookup" class="tab-panel active">
-    <div class="card">
+    <div class="card" id="card-standard-tables">
       <div class="card-title">
-        <span>Chọn quy mô mẻ trộn</span>
+        <span>Chọn quy mô mẻ trộn tiêu chuẩn</span>
         <span class="badge">1 thùng sơn = 18 lít</span>
       </div>
       <div class="batch-selector">
@@ -550,66 +754,121 @@
 
     <!-- Mục tinh chỉnh tại công trình -->
     <div class="card">
-      <div class="card-title">
-        <span>C. Tinh chỉnh thực tế tại công trình (Sẵn sàng in)</span>
+      <div class="card-title no-print">
+        <span>C. Tinh chỉnh thực tế tại công trình & Xuất phiếu in</span>
         <span class="badge">Tự động lưu trên máy</span>
       </div>
       <p class="note no-print" style="margin-bottom:10px;">
-        * Sửa trực tiếp số liệu thực tế đang trộn tại hiện trường rồi bấm <strong>In Phiếu A4</strong> dán cạnh máy trộn.
+        - Điều chỉnh số thùng thực tế bên dưới rồi bấm <strong>➕ Thêm vào phiếu in</strong> để đưa xuống bảng phiếu cho công nhân xem.
       </p>
-      <div class="site-edit-grid">
+
+      <div class="site-edit-grid no-print">
+        <!-- Khung chỉnh Bê Tông -->
         <div class="site-box">
-          <h4>BÊ TÔNG ÁP DỤNG TẠI CÔNG TRÌNH</h4>
-          <div class="inline-inputs">
-            <label>Mác BT
-              <select id="siteBtMac" onchange="saveSiteMix()">
-                <option value="MAC 150">MAC 150</option>
-                <option value="MAC 200" selected>MAC 200</option>
-                <option value="MAC 250">MAC 250</option>
-                <option value="MAC 300">MAC 300</option>
-              </select>
-            </label>
-            <label>Mẻ Xi (bao)
-              <select id="siteBtXi" onchange="saveSiteMix()">
-                <option value="0.5" selected>0.5 bao</option>
-                <option value="1">1 bao</option>
-              </select>
-            </label>
-            <label>Thùng Cát
-              <input type="number" id="siteBtCat" value="3" step="0.5" min="0" oninput="saveSiteMix()" />
-            </label>
-            <label>Thùng Đá
-              <input type="number" id="siteBtDa" value="3" step="0.5" min="0" oninput="saveSiteMix()" />
-            </label>
+          <div>
+            <h4>1. THÊM CẤP PHỐI BÊ TÔNG</h4>
+            <div class="inline-inputs">
+              <label>Mác BT
+                <select id="siteBtMac" onchange="saveSiteMix()">
+                  <option value="MAC 150">MAC 150</option>
+                  <option value="MAC 200" selected>MAC 200</option>
+                  <option value="MAC 250">MAC 250</option>
+                  <option value="MAC 300">MAC 300</option>
+                </select>
+              </label>
+              <label>Mẻ Xi (bao)
+                <select id="siteBtXi" onchange="saveSiteMix()">
+                  <option value="0.5" selected>0.5 bao</option>
+                  <option value="1">1 bao</option>
+                </select>
+              </label>
+              <label>Thùng Cát
+                <input type="number" id="siteBtCat" value="3" step="0.5" min="0" oninput="saveSiteMix()" />
+              </label>
+              <label>Thùng Đá
+                <input type="number" id="siteBtDa" value="3" step="0.5" min="0" oninput="saveSiteMix()" />
+              </label>
+              <label style="flex:1;">Hạng mục áp dụng (tùy chọn)
+                <input type="text" class="note-input" id="siteBtNote" placeholder="VD: Bê tông móng, cột, sàn..." />
+              </label>
+            </div>
+            <div id="siteBtSummary" style="margin-top:8px; font-weight:bold; color:#1e3a8a; font-size:0.9rem;"></div>
           </div>
-          <div id="siteBtSummary" style="margin-top:8px; font-weight:bold; color:#1e3a8a; font-size:0.92rem;"></div>
+          <button class="btn-add-sheet" onclick="addConcreteToSheet()">➕ Thêm Bê tông vào phiếu in</button>
         </div>
 
+        <!-- Khung chỉnh Vữa -->
         <div class="site-box">
-          <h4>VỮA XÂY TÔ ÁP DỤNG TẠI CÔNG TRÌNH</h4>
-          <div class="inline-inputs">
-            <label>Mác Vữa
-              <select id="siteVuaMac" onchange="saveSiteMix()">
-                <option value="MAC 75" selected>MAC 75</option>
-                <option value="MAC 100">MAC 100</option>
-              </select>
-            </label>
-            <label>Mẻ Xi (bao)
-              <select id="siteVuaXi" onchange="saveSiteMix()">
-                <option value="0.5" selected>0.5 bao</option>
-                <option value="1">1 bao</option>
-              </select>
-            </label>
-            <label>Thùng Cát
-              <input type="number" id="siteVuaCat" value="5" step="0.5" min="0" oninput="saveSiteMix()" />
-            </label>
+          <div>
+            <h4>2. THÊM CẤP PHỐI VỮA XÂY TÔ</h4>
+            <div class="inline-inputs">
+              <label>Mác Vữa
+                <select id="siteVuaMac" onchange="saveSiteMix()">
+                  <option value="MAC 75" selected>MAC 75</option>
+                  <option value="MAC 100">MAC 100</option>
+                </select>
+              </label>
+              <label>Mẻ Xi (bao)
+                <select id="siteVuaXi" onchange="saveSiteMix()">
+                  <option value="0.5" selected>0.5 bao</option>
+                  <option value="1">1 bao</option>
+                </select>
+              </label>
+              <label>Thùng Cát
+                <input type="number" id="siteVuaCat" value="5" step="0.5" min="0" oninput="saveSiteMix()" />
+              </label>
+              <label style="flex:1;">Hạng mục áp dụng (tùy chọn)
+                <input type="text" class="note-input" id="siteVuaNote" placeholder="VD: Xây tường, tô trát..." />
+              </label>
+            </div>
+            <div id="siteVuaSummary" style="margin-top:8px; font-weight:bold; color:#1e3a8a; font-size:0.9rem;"></div>
           </div>
-          <div id="siteVuaSummary" style="margin-top:8px; font-weight:bold; color:#1e3a8a; font-size:0.92rem;"></div>
+          <button class="btn-add-sheet" onclick="addMortarToSheet()">➕ Thêm Vữa vào phiếu in</button>
+        </div>
+      </div>
+
+      <!-- Bảng Phiếu In Dành Cho Công Nhân -->
+      <div class="print-sheet-box">
+        <div class="print-sheet-header">
+          <h3>📋 BẢNG TỶ LỆ TRỘN ÁP DỤNG TẠI CÔNG TRÌNH</h3>
+          <button class="btn-clear-all no-print" onclick="clearPrintSheet()">🗑️ Xóa tất cả dòng</button>
+        </div>
+
+        <div class="project-title-row">
+          <label>Công trình / Khu vực:</label>
+          <input type="text" id="printProjectName" placeholder="Nhập tên công trình hoặc vị trí máy trộn..." oninput="savePrintSheet()" />
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:45px;">STT</th>
+                <th>Loại & Mác</th>
+                <th>Hạng mục áp dụng</th>
+                <th>Xi măng (bao)</th>
+                <th>Cát (thùng 18L)</th>
+                <th>Đá 1x2 (thùng 18L)</th>
+                <th>Tỷ lệ Xi : Cát : Đá</th>
+                <th class="no-print" style="width:70px;">Xóa</th>
+              </tr>
+            </thead>
+            <tbody id="printSheetBody"></tbody>
+          </table>
+        </div>
+
+        <p class="note" style="margin-top:10px; font-weight:bold; color:#0f172a;">
+          * Lưu ý công nhân: Đong bằng thùng sơn 18 lít gạt bằng miệng. Giữ đúng tỷ lệ, không tự ý tăng nước làm giảm mác bê tông/vữa.
+        </p>
+
+        <div class="print-only-footer">
+          <div><strong>Tổ trưởng thi công</strong><br/><br/><br/>(Ký, ghi rõ họ tên)</div>
+          <div><strong>Kỹ thuật giám sát</strong><br/><br/><br/>(Ký, ghi rõ họ tên)</div>
         </div>
       </div>
 
       <div class="actions no-print">
-        <button class="btn btn-print" onclick="window.print()">🖨️ In Phiếu Cấp Phối Khổ A4</button>
+        <button class="btn btn-print" onclick="printSiteSheet()">🖨️ In Phiếu Cấp Phối Khổ A4</button>
       </div>
     </div>
   </div>
@@ -709,16 +968,15 @@
       </div>
 
       <p class="note">
-        * Ghi chú kỹ thuật: Chế độ <strong>Định mức thực tế 1m³</strong> tính theo lượng xi măng, cát, đá thực tế lèn chặt trên 1m³ thành phẩm (có tính độ rỗng cốt liệu và nước). Chế độ <strong>Quy đổi thùng 18L</strong> nhân trực tiếp theo số thùng đong trên cối trộn (hệ số rỗng ~1.38 cho bê tông, ~1.25 cho vữa).
+        - Ghi chú kỹ thuật: Chế độ <strong>Định mức thực tế 1m³</strong> tính theo lượng xi măng, cát, đá thực tế lèn chặt trên 1m³ thành phẩm (có tính độ rỗng cốt liệu và nước). Chế độ <strong>Quy đổi thùng 18L</strong> nhân trực tiếp theo số thùng đong trên cối trộn (hệ số rỗng ~1.38 cho bê tông, ~1.25 cho vữa).
       </p>
     </div>
   </div>
 </div>
 
-<div class="toast" id="toast">Đã sao chép tin nhắn Zalo!</div>
+<div class="toast" id="toast">Đã sao chép!</div>
 
 <script>
-  // Dữ liệu gốc từ file MAC BE TONG.xlsx (tính cho 1 bao xi măng 50kg, thùng = 18 lít)
   const CONCRETE_DATA = [
     { id: 'BT_150', mac: 'MAC 150', cat: 6, da: 8, normXiKg: 285, normCat: 0.50, normDa: 0.86 },
     { id: 'BT_200', mac: 'MAC 200', cat: 4, da: 6, normXiKg: 350, normCat: 0.48, normDa: 0.85 },
@@ -732,6 +990,14 @@
   ];
 
   let currentBatch = 1;
+  let printSheetItems = [];
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  }
 
   function switchTab(tab, btn) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -823,15 +1089,140 @@
     const btCat = document.getElementById('siteBtCat').value;
     const btDa = document.getElementById('siteBtDa').value;
     document.getElementById('siteBtSummary').textContent =
-      `→ Chốt trộn ${btMac}: ${btXi} bao xi : ${btCat} thùng cát : ${btDa} thùng đá (thùng 18L)`;
+      `→ Xem trước: ${btMac} (${btXi} bao xi : ${btCat} cát : ${btDa} đá)`;
 
     const vuaMac = document.getElementById('siteVuaMac').value;
     const vuaXi = document.getElementById('siteVuaXi').value;
     const vuaCat = document.getElementById('siteVuaCat').value;
     document.getElementById('siteVuaSummary').textContent =
-      `→ Chốt trộn ${vuaMac}: ${vuaXi} bao xi : ${vuaCat} thùng cát (thùng 18L)`;
+      `→ Xem trước: ${vuaMac} (${vuaXi} bao xi : ${vuaCat} cát)`;
   }
 
+  /* QUẢN LÝ PHIẾU IN CÔNG TRÌNH */
+  function loadPrintSheet() {
+    const savedItems = localStorage.getItem('sitePrintSheet_v1');
+    const savedProj = localStorage.getItem('sitePrintProject_v1');
+    if (savedProj) {
+      document.getElementById('printProjectName').value = savedProj;
+    }
+    if (savedItems) {
+      try {
+        printSheetItems = JSON.parse(savedItems) || [];
+      } catch (e) {
+        printSheetItems = [];
+      }
+    }
+    if (printSheetItems.length === 0) {
+      printSheetItems = [
+        { type: 'Bê tông', mac: 'MAC 200', note: 'Móng, cột, dầm, sàn', xi: '0.5', cat: '3', da: '3' },
+        { type: 'Vữa', mac: 'MAC 75', note: 'Xây tường, tô trát', xi: '0.5', cat: '5', da: '-' }
+      ];
+    }
+    renderPrintSheet();
+  }
+
+  function savePrintSheet() {
+    localStorage.setItem('sitePrintSheet_v1', JSON.stringify(printSheetItems));
+    localStorage.setItem('sitePrintProject_v1', document.getElementById('printProjectName').value);
+  }
+
+  function addConcreteToSheet() {
+    const mac = document.getElementById('siteBtMac').value;
+    const xi = document.getElementById('siteBtXi').value;
+    const cat = formatNum(parseFloat(document.getElementById('siteBtCat').value) || 0);
+    const da = formatNum(parseFloat(document.getElementById('siteBtDa').value) || 0);
+    const note = document.getElementById('siteBtNote').value.trim() || 'Đổ bê tông kết cấu';
+
+    printSheetItems.push({
+      type: 'Bê tông',
+      mac,
+      note,
+      xi,
+      cat,
+      da
+    });
+
+    document.getElementById('siteBtNote').value = '';
+    savePrintSheet();
+    renderPrintSheet();
+    showToast(`Đã thêm Bê tông ${mac} vào phiếu in!`);
+  }
+
+  function addMortarToSheet() {
+    const mac = document.getElementById('siteVuaMac').value;
+    const xi = document.getElementById('siteVuaXi').value;
+    const cat = formatNum(parseFloat(document.getElementById('siteVuaCat').value) || 0);
+    const note = document.getElementById('siteVuaNote').value.trim() || 'Xây tường / Tô trát';
+
+    printSheetItems.push({
+      type: 'Vữa',
+      mac,
+      note,
+      xi,
+      cat,
+      da: '-'
+    });
+
+    document.getElementById('siteVuaNote').value = '';
+    savePrintSheet();
+    renderPrintSheet();
+    showToast(`Đã thêm Vữa ${mac} vào phiếu in!`);
+  }
+
+  function removePrintItem(idx) {
+    printSheetItems.splice(idx, 1);
+    savePrintSheet();
+    renderPrintSheet();
+  }
+
+  function clearPrintSheet() {
+    printSheetItems = [];
+    savePrintSheet();
+    renderPrintSheet();
+    showToast('Đã xóa sạch danh sách phiếu in!');
+  }
+
+  function renderPrintSheet() {
+    const tbody = document.getElementById('printSheetBody');
+    if (printSheetItems.length === 0) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="8" style="padding:18px; color:#64748b; font-style:italic;">
+            Chưa có cấp phối nào trong phiếu. Hãy bấm "➕ Thêm vào phiếu in" ở phía trên.
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    tbody.innerHTML = printSheetItems.map((item, idx) => {
+      const isBt = item.type === 'Bê tông';
+      const ratio = isBt ? `${item.xi} : ${item.cat} : ${item.da}` : `${item.xi} : ${item.cat}`;
+      const daCell = isBt ? `<td class="val-highlight">${item.da} thùng</td>` : `<td>—</td>`;
+      return `
+        <tr>
+          <td><strong>${idx + 1}</strong></td>
+          <td class="mac-cell">${item.type} ${item.mac}</td>
+          <td style="text-align:left; font-weight:bold;">${item.note}</td>
+          <td><strong>${item.xi}</strong> bao</td>
+          <td class="val-highlight">${item.cat} thùng</td>
+          ${daCell}
+          <td><strong>${ratio}</strong></td>
+          <td class="no-print"><button class="btn-del-row" onclick="removePrintItem(${idx})">Xóa</button></td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function printSiteSheet() {
+    if (printSheetItems.length === 0) {
+      showToast('Vui lòng thêm ít nhất 1 cấp phối vào phiếu trước khi in!');
+      return;
+    }
+    window.print();
+  }
+
+  /* TAB 2: TÍNH VẬT TƯ */
   function setInputMode(mode) {
     const volBtn = document.getElementById('modeVolBtn');
     const dimBtn = document.getElementById('modeDimBtn');
@@ -974,14 +1365,13 @@
   function copyZaloText() {
     const text = document.getElementById('zaloText').textContent;
     navigator.clipboard.writeText(text).then(() => {
-      const toast = document.getElementById('toast');
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2200);
+      showToast('Đã sao chép tin nhắn Zalo!');
     });
   }
 
   renderLookupTables();
   loadSiteMix();
+  loadPrintSheet();
   calculateMaterials();
 </script>
 </body>
