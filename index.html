@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tra Cứu Mác Bê Tông, Vữa & Tính Vật Tư Công Trường</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --success: #059669;
+      --success-light: #ecfdf5;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #fff;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 16px auto;
+      padding: 0 12px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 12px 10px;
+      border: 2px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      font-weight: bold;
+      font-size: 0.95rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(30, 58, 138, 0.25);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      background: var(--accent-light);
+      color: #92400e;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: bold;
+      border: 1px solid #fcd34d;
+    }
+
+    /* Controls - Only 1 bag or 0.5 bag */
+    .batch-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .batch-btn {
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.15s;
+    }
+
+    .batch-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.3);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      text-align: center;
+      border-left: 1px solid #2563eb;
+      border-right: 1px solid #2563eb;
+      border-top: 1px dotted #94a3b8;
+      border-bottom: 1px dotted #94a3b8;
+    }
+
+    th {
+      background: var(--primary);
+      color: #fff;
+      font-weight: bold;
+      border-top: 1px solid #1e3a8a;
+      border-bottom: 1px solid #1e3a8a;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .mac-cell {
+      font-weight: bold;
+      color: var(--primary);
+      background: var(--primary-light) !important;
+    }
+
+    .val-highlight {
+      font-weight: bold;
+      font-size: 1.05rem;
+      color: #b45309;
+    }
+
+    /* Editable site mix */
+    .site-edit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .site-edit-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .site-box {
+      border: 1.5px dashed var(--accent);
+      background: #fffbeb;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .site-box h4 {
+      color: #92400e;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .inline-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .inline-inputs label {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: bold;
+    }
+
+    .inline-inputs input, .inline-inputs select {
+      margin-top: 3px;
+      padding: 6px 8px;
+      border: 1px solid #d97706;
+      border-radius: 6px;
+      width: 92px;
+      font-weight: bold;
+      background: #fff;
+    }
+
+    /* Calculator Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--muted);
+    }
+
+    .form-group select, .form-group input {
+      padding: 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .form-group select:focus, .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .dim-toggle {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .dim-btn {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-weight: bold;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .dim-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .dim-inputs {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .dim-inputs.active {
+      display: grid;
+    }
+
+    /* Result Cards */
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .res-box {
+      background: var(--primary-light);
+      border: 1.5px solid #93c5fd;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .res-box.xi {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+
+    .res-box.cat {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+
+    .res-box.da {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .res-label {
+      font-size: 0.82rem;
+      font-weight: bold;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .res-main {
+      font-size: 1.45rem;
+      font-weight: bold;
+      color: var(--text);
+      margin: 4px 0;
+    }
+
+    .res-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Action Buttons */
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .btn {
+      padding: 11px 16px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .btn-copy {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-copy:hover {
+      background: #047857;
+    }
+
+    .btn-print {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-print:hover {
+      background: #1e40af;
+    }
+
+    .zalo-preview {
+      margin-top: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.88rem;
+      white-space: pre-line;
+      color: #1e293b;
+    }
+
+    .note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      header {
+        background: #fff !important;
+        color: #000 !important;
+        border-bottom: 2px solid #000;
+        box-shadow: none;
+        padding: 8px 0;
+      }
+      .tabs, .batch-selector, .actions, .no-print {
+        display: none !important;
+      }
+      .tab-panel {
+        display: block !important;
+      }
+      #panel-calc {
+        display: none !important;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #000;
+        margin-bottom: 12px;
+        page-break-inside: avoid;
+      }
+      th {
+        background: #e2e8f0 !important;
+        color: #000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>TRA CỨU MÁC BÊ TÔNG, VỮA & TÍNH VẬT TƯ</h1>
+  <p>Quy đổi thùng sơn 18 lít tại công trường (Mẻ 1 bao hoặc 0.5 bao xi)</p>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('lookup', this)">1. Bảng Tỷ Lệ Trộn (Thùng 18L)</button>
+    <button class="tab-btn" onclick="switchTab('calc', this)">2. Tính Vật Tư Gọi Hàng</button>
+  </div>
+
+  <!-- TAB 1: TRA CỨU TỶ LỆ TRỘN -->
+  <div id="panel-lookup" class="tab-panel active">
+    <div class="card">
+      <div class="card-title">
+        <span>Chọn quy mô mẻ trộn</span>
+        <span class="badge">1 thùng sơn = 18 lít</span>
+      </div>
+      <div class="batch-selector">
+        <button class="batch-btn active" onclick="setBatch(1, this)">Mẻ 1 bao xi (50kg)</button>
+        <button class="batch-btn" onclick="setBatch(0.5, this)">Mẻ 0.5 bao xi (25kg)</button>
+      </div>
+
+      <!-- Bảng Bê Tông -->
+      <div class="card-title" style="margin-top:8px;">
+        <span>A. Cấp phối Bê tông (Mẻ <span class="bag-label">1</span> bao xi)</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mác Bê Tông</th>
+              <th>Xi măng (bao)</th>
+              <th>Cát (thùng 18L)</th>
+              <th>Đá 1x2 (thùng 18L)</th>
+              <th>Tỷ lệ Xi : Cát : Đá</th>
+            </tr>
+          </thead>
+          <tbody id="concreteTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Bảng Vữa -->
+      <div class="card-title" style="margin-top:18px;">
+        <span>B. Cấp phối Vữa xây tô (Mẻ <span class="bag-label">1</span> bao xi)</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mác Vữa</th>
+              <th>Xi măng (bao)</th>
+              <th>Cát (thùng 18L)</th>
+              <th>Tỷ lệ Xi : Cát</th>
+            </tr>
+          </thead>
+          <tbody id="mortarTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Mục tinh chỉnh tại công trình -->
+    <div class="card">
+      <div class="card-title">
+        <span>C. Tinh chỉnh thực tế tại công trình (Sẵn sàng in)</span>
+        <span class="badge">Tự động lưu trên máy</span>
+      </div>
+      <p class="note no-print" style="margin-bottom:10px;">
+        * Sửa trực tiếp số liệu thực tế đang trộn tại hiện trường rồi bấm <strong>In Phiếu A4</strong> dán cạnh máy trộn.
+      </p>
+      <div class="site-edit-grid">
+        <div class="site-box">
+          <h4>BÊ TÔNG ÁP DỤNG TẠI CÔNG TRÌNH</h4>
+          <div class="inline-inputs">
+            <label>Mác BT
+              <select id="siteBtMac" onchange="saveSiteMix()">
+                <option value="MAC 150">MAC 150</option>
+                <option value="MAC 200" selected>MAC 200</option>
+                <option value="MAC 250">MAC 250</option>
+                <option value="MAC 300">MAC 300</option>
+              </select>
+            </label>
+            <label>Mẻ Xi (bao)
+              <select id="siteBtXi" onchange="saveSiteMix()">
+                <option value="0.5" selected>0.5 bao</option>
+                <option value="1">1 bao</option>
+              </select>
+            </label>
+            <label>Thùng Cát
+              <input type="number" id="siteBtCat" value="3" step="0.5" min="0" oninput="saveSiteMix()" />
+            </label>
+            <label>Thùng Đá
+              <input type="number" id="siteBtDa" value="3" step="0.5" min="0" oninput="saveSiteMix()" />
+            </label>
+          </div>
+          <div id="siteBtSummary" style="margin-top:8px; font-weight:bold; color:#1e3a8a; font-size:0.92rem;"></div>
+        </div>
+
+        <div class="site-box">
+          <h4>VỮA XÂY TÔ ÁP DỤNG TẠI CÔNG TRÌNH</h4>
+          <div class="inline-inputs">
+            <label>Mác Vữa
+              <select id="siteVuaMac" onchange="saveSiteMix()">
+                <option value="MAC 75" selected>MAC 75</option>
+                <option value="MAC 100">MAC 100</option>
+              </select>
+            </label>
+            <label>Mẻ Xi (bao)
+              <select id="siteVuaXi" onchange="saveSiteMix()">
+                <option value="0.5" selected>0.5 bao</option>
+                <option value="1">1 bao</option>
+              </select>
+            </label>
+            <label>Thùng Cát
+              <input type="number" id="siteVuaCat" value="5" step="0.5" min="0" oninput="saveSiteMix()" />
+            </label>
+          </div>
+          <div id="siteVuaSummary" style="margin-top:8px; font-weight:bold; color:#1e3a8a; font-size:0.92rem;"></div>
+        </div>
+      </div>
+
+      <div class="actions no-print">
+        <button class="btn btn-print" onclick="window.print()">🖨️ In Phiếu Cấp Phối Khổ A4</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: TÍNH VẬT TƯ GỌI HÀNG -->
+  <div id="panel-calc" class="tab-panel">
+    <div class="card">
+      <div class="card-title">
+        <span>Tính khối lượng Cát - Đá - Xi măng gọi về công trình</span>
+      </div>
+
+      <div class="dim-toggle">
+        <button class="dim-btn active" id="modeVolBtn" onclick="setInputMode('vol')">Nhập thẳng số Khối (m³)</button>
+        <button class="dim-btn" id="modeDimBtn" onclick="setInputMode('dim')">Tính từ Dài × Rộng × Dày</button>
+      </div>
+
+      <div class="dim-inputs" id="dimInputsBox">
+        <div class="form-group">
+          <label>Dài (m)</label>
+          <input type="number" id="dimL" value="5" step="0.1" min="0" oninput="calcFromDims()" />
+        </div>
+        <div class="form-group">
+          <label>Rộng (m)</label>
+          <input type="number" id="dimW" value="4" step="0.1" min="0" oninput="calcFromDims()" />
+        </div>
+        <div class="form-group">
+          <label>Cao / Dày (m)</label>
+          <input type="number" id="dimH" value="0.12" step="0.01" min="0" oninput="calcFromDims()" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Loại hạng mục & Mác</label>
+          <select id="calcMac" onchange="calculateMaterials()">
+            <optgroup label="BÊ TÔNG (Đá 1x2 + Cát vàng)">
+              <option value="BT_150">Bê tông MAC 150 (1 : 6 : 8)</option>
+              <option value="BT_200" selected>Bê tông MAC 200 (1 : 4 : 6)</option>
+              <option value="BT_250">Bê tông MAC 250 (1 : 3 : 5)</option>
+              <option value="BT_300">Bê tông MAC 300 (1 : 2 : 4)</option>
+              <option value="BT_CUSTOM">Bê tông Tinh chỉnh công trình</option>
+            </optgroup>
+            <optgroup label="VỮA XÂY TÔ (Cát xây / tô)">
+              <option value="VUA_75">Vữa xây tô MAC 75 (1 : 10)</option>
+              <option value="VUA_100">Vữa xây tô MAC 100 (1 : 8)</option>
+              <option value="VUA_CUSTOM">Vữa Tinh chỉnh công trình</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Thể tích cần làm (m³)</label>
+          <input type="number" id="calcVol" value="2.5" step="0.1" min="0.01" oninput="calculateMaterials()" />
+        </div>
+
+        <div class="form-group">
+          <label>Hao hụt vật tư (%)</label>
+          <input type="number" id="calcLoss" value="3" step="1" min="0" max="30" oninput="calculateMaterials()" />
+        </div>
+
+        <div class="form-group">
+          <label>Cơ sở quy đổi 1m³</label>
+          <select id="calcMethod" onchange="calculateMaterials()">
+            <option value="norm1776" selected>Định mức thực tế 1m³ (Chuẩn 1776)</option>
+            <option value="bucket18">Quy đổi thuần từ tỷ lệ thùng 18L</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="result-grid">
+        <div class="res-box xi">
+          <div class="res-label">Xi măng (Bao 50kg)</div>
+          <div class="res-main" id="resXiBao">0 bao</div>
+          <div class="res-sub" id="resXiTan">~ 0.00 tấn</div>
+        </div>
+        <div class="res-box cat">
+          <div class="res-label">Cát (m³)</div>
+          <div class="res-main" id="resCatM3">0.00 m³</div>
+          <div class="res-sub" id="resCatThung">~ 0 thùng 18L</div>
+        </div>
+        <div class="res-box da" id="resDaCard">
+          <div class="res-label">Đá 1x2 (m³)</div>
+          <div class="res-main" id="resDaM3">0.00 m³</div>
+          <div class="res-sub" id="resDaThung">~ 0 thùng 18L</div>
+        </div>
+        <div class="res-box">
+          <div class="res-label">Số mẻ trộn dự kiến</div>
+          <div class="res-main" id="resBatchHalf">0 mẻ (0.5 bao)</div>
+          <div class="res-sub" id="resBatchFull">hoặc 0 mẻ (1 bao)</div>
+        </div>
+      </div>
+
+      <div class="zalo-preview" id="zaloText"></div>
+
+      <div class="actions">
+        <button class="btn btn-copy" onclick="copyZaloText()">📋 Copy tin nhắn Zalo gọi vật tư</button>
+      </div>
+
+      <p class="note">
+        * Ghi chú kỹ thuật: Chế độ <strong>Định mức thực tế 1m³</strong> tính theo lượng xi măng, cát, đá thực tế lèn chặt trên 1m³ thành phẩm (có tính độ rỗng cốt liệu và nước). Chế độ <strong>Quy đổi thùng 18L</strong> nhân trực tiếp theo số thùng đong trên cối trộn (hệ số rỗng ~1.38 cho bê tông, ~1.25 cho vữa).
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Đã sao chép tin nhắn Zalo!</div>
+
+<script>
+  // Dữ liệu gốc từ file MAC BE TONG.xlsx (tính cho 1 bao xi măng 50kg, thùng = 18 lít)
+  const CONCRETE_DATA = [
+    { id: 'BT_150', mac: 'MAC 150', cat: 6, da: 8, normXiKg: 285, normCat: 0.50, normDa: 0.86 },
+    { id: 'BT_200', mac: 'MAC 200', cat: 4, da: 6, normXiKg: 350, normCat: 0.48, normDa: 0.85 },
+    { id: 'BT_250', mac: 'MAC 250', cat: 3, da: 5, normXiKg: 415, normCat: 0.45, normDa: 0.84 },
+    { id: 'BT_300', mac: 'MAC 300', cat: 2, da: 4, normXiKg: 480, normCat: 0.43, normDa: 0.83 }
+  ];
+
+  const MORTAR_DATA = [
+    { id: 'VUA_75',  mac: 'MAC 75',  cat: 10, normXiKg: 245, normCat: 1.08 },
+    { id: 'VUA_100', mac: 'MAC 100', cat: 8,  normXiKg: 310, normCat: 1.05 }
+  ];
+
+  let currentBatch = 1;
+
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + tab).classList.add('active');
+  }
+
+  function formatNum(n) {
+    return Number.isInteger(n) ? n.toString() : parseFloat(n.toFixed(2)).toString();
+  }
+
+  function renderLookupTables() {
+    document.querySelectorAll('.bag-label').forEach(el => el.textContent = formatNum(currentBatch));
+
+    const btBody = document.getElementById('concreteTableBody');
+    btBody.innerHTML = CONCRETE_DATA.map(item => {
+      const catVal = formatNum(item.cat * currentBatch);
+      const daVal = formatNum(item.da * currentBatch);
+      const xiVal = formatNum(currentBatch);
+      return `
+        <tr>
+          <td class="mac-cell">${item.mac}</td>
+          <td><strong>${xiVal}</strong> bao</td>
+          <td class="val-highlight">${catVal} thùng</td>
+          <td class="val-highlight">${daVal} thùng</td>
+          <td>${xiVal} : ${catVal} : ${daVal}</td>
+        </tr>
+      `;
+    }).join('');
+
+    const vuaBody = document.getElementById('mortarTableBody');
+    vuaBody.innerHTML = MORTAR_DATA.map(item => {
+      const catVal = formatNum(item.cat * currentBatch);
+      const xiVal = formatNum(currentBatch);
+      return `
+        <tr>
+          <td class="mac-cell">${item.mac}</td>
+          <td><strong>${xiVal}</strong> bao</td>
+          <td class="val-highlight">${catVal} thùng</td>
+          <td>${xiVal} : ${catVal}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function setBatch(val, btn) {
+    currentBatch = val;
+    document.querySelectorAll('.batch-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderLookupTables();
+  }
+
+  function loadSiteMix() {
+    const saved = localStorage.getItem('siteMixConfig_v2');
+    if (saved) {
+      try {
+        const d = JSON.parse(saved);
+        document.getElementById('siteBtMac').value = d.btMac || 'MAC 200';
+        document.getElementById('siteBtXi').value = (d.btXi === '1' || d.btXi === 1) ? '1' : '0.5';
+        document.getElementById('siteBtCat').value = d.btCat ?? 3;
+        document.getElementById('siteBtDa').value = d.btDa ?? 3;
+        document.getElementById('siteVuaMac').value = d.vuaMac || 'MAC 75';
+        document.getElementById('siteVuaXi').value = (d.vuaXi === '1' || d.vuaXi === 1) ? '1' : '0.5';
+        document.getElementById('siteVuaCat').value = d.vuaCat ?? 5;
+      } catch (e) {}
+    }
+    updateSiteSummary();
+  }
+
+  function saveSiteMix() {
+    const data = {
+      btMac: document.getElementById('siteBtMac').value,
+      btXi: document.getElementById('siteBtXi').value,
+      btCat: parseFloat(document.getElementById('siteBtCat').value) || 0,
+      btDa: parseFloat(document.getElementById('siteBtDa').value) || 0,
+      vuaMac: document.getElementById('siteVuaMac').value,
+      vuaXi: document.getElementById('siteVuaXi').value,
+      vuaCat: parseFloat(document.getElementById('siteVuaCat').value) || 0
+    };
+    localStorage.setItem('siteMixConfig_v2', JSON.stringify(data));
+    updateSiteSummary();
+    calculateMaterials();
+  }
+
+  function updateSiteSummary() {
+    const btMac = document.getElementById('siteBtMac').value;
+    const btXi = document.getElementById('siteBtXi').value;
+    const btCat = document.getElementById('siteBtCat').value;
+    const btDa = document.getElementById('siteBtDa').value;
+    document.getElementById('siteBtSummary').textContent =
+      `→ Chốt trộn ${btMac}: ${btXi} bao xi : ${btCat} thùng cát : ${btDa} thùng đá (thùng 18L)`;
+
+    const vuaMac = document.getElementById('siteVuaMac').value;
+    const vuaXi = document.getElementById('siteVuaXi').value;
+    const vuaCat = document.getElementById('siteVuaCat').value;
+    document.getElementById('siteVuaSummary').textContent =
+      `→ Chốt trộn ${vuaMac}: ${vuaXi} bao xi : ${vuaCat} thùng cát (thùng 18L)`;
+  }
+
+  function setInputMode(mode) {
+    const volBtn = document.getElementById('modeVolBtn');
+    const dimBtn = document.getElementById('modeDimBtn');
+    const dimBox = document.getElementById('dimInputsBox');
+    const volInput = document.getElementById('calcVol');
+
+    if (mode === 'dim') {
+      dimBtn.classList.add('active');
+      volBtn.classList.remove('active');
+      dimBox.classList.add('active');
+      volInput.readOnly = true;
+      volInput.style.background = '#f1f5f9';
+      calcFromDims();
+    } else {
+      volBtn.classList.add('active');
+      dimBtn.classList.remove('active');
+      dimBox.classList.remove('active');
+      volInput.readOnly = false;
+      volInput.style.background = '#fff';
+      calculateMaterials();
+    }
+  }
+
+  function calcFromDims() {
+    const l = parseFloat(document.getElementById('dimL').value) || 0;
+    const w = parseFloat(document.getElementById('dimW').value) || 0;
+    const h = parseFloat(document.getElementById('dimH').value) || 0;
+    const vol = l * w * h;
+    document.getElementById('calcVol').value = vol.toFixed(2);
+    calculateMaterials();
+  }
+
+  function calculateMaterials() {
+    const code = document.getElementById('calcMac').value;
+    const vol = parseFloat(document.getElementById('calcVol').value) || 0;
+    const loss = parseFloat(document.getElementById('calcLoss').value) || 0;
+    const method = document.getElementById('calcMethod').value;
+    const factor = 1 + (loss / 100);
+
+    let isConcrete = code.startsWith('BT_');
+    let labelName = '';
+    let xiBao = 0;
+    let catM3 = 0;
+    let daM3 = 0;
+    let ratioText = '';
+
+    if (isConcrete) {
+      document.getElementById('resDaCard').style.display = 'block';
+      let item;
+      let catPerBag = 0, daPerBag = 0;
+
+      if (code === 'BT_CUSTOM') {
+        const sMac = document.getElementById('siteBtMac').value;
+        const sXi = parseFloat(document.getElementById('siteBtXi').value) || 0.5;
+        const sCat = parseFloat(document.getElementById('siteBtCat').value) || 0;
+        const sDa = parseFloat(document.getElementById('siteBtDa').value) || 0;
+        catPerBag = sCat / sXi;
+        daPerBag = sDa / sXi;
+        labelName = `Bê tông ${sMac} (tinh chỉnh)`;
+        ratioText = `${sXi} bao xi : ${sCat} cát : ${sDa} đá`;
+        item = CONCRETE_DATA.find(x => x.mac === sMac) || CONCRETE_DATA[1];
+      } else {
+        item = CONCRETE_DATA.find(x => x.id === code);
+        catPerBag = item.cat;
+        daPerBag = item.da;
+        labelName = `Bê tông ${item.mac}`;
+        ratioText = `1 bao xi : ${item.cat} cát : ${item.da} đá`;
+      }
+
+      if (method === 'norm1776' && code !== 'BT_CUSTOM') {
+        xiBao = (item.normXiKg / 50) * vol * factor;
+        catM3 = item.normCat * vol * factor;
+        daM3 = item.normDa * vol * factor;
+      } else {
+        const volPerBag = (0.032 + catPerBag * 0.018 + daPerBag * 0.018) / 1.38;
+        xiBao = (vol / volPerBag) * factor;
+        catM3 = xiBao * catPerBag * 0.018;
+        daM3 = xiBao * daPerBag * 0.018;
+      }
+    } else {
+      document.getElementById('resDaCard').style.display = 'none';
+      let item;
+      let catPerBag = 0;
+
+      if (code === 'VUA_CUSTOM') {
+        const sMac = document.getElementById('siteVuaMac').value;
+        const sXi = parseFloat(document.getElementById('siteVuaXi').value) || 0.5;
+        const sCat = parseFloat(document.getElementById('siteVuaCat').value) || 0;
+        catPerBag = sCat / sXi;
+        labelName = `Vữa ${sMac} (tinh chỉnh)`;
+        ratioText = `${sXi} bao xi : ${sCat} cát`;
+        item = MORTAR_DATA.find(x => x.mac === sMac) || MORTAR_DATA[0];
+      } else {
+        item = MORTAR_DATA.find(x => x.id === code);
+        catPerBag = item.cat;
+        labelName = `Vữa xây tô ${item.mac}`;
+        ratioText = `1 bao xi : ${item.cat} cát`;
+      }
+
+      if (method === 'norm1776' && code !== 'VUA_CUSTOM') {
+        xiBao = (item.normXiKg / 50) * vol * factor;
+        catM3 = item.normCat * vol * factor;
+      } else {
+        const volPerBag = (0.032 + catPerBag * 0.018) / 1.25;
+        xiBao = (vol / volPerBag) * factor;
+        catM3 = xiBao * catPerBag * 0.018;
+      }
+    }
+
+    const xiCeil = Math.ceil(xiBao);
+    const xiTon = (xiCeil * 50) / 1000;
+    const catThung = Math.round(catM3 / 0.018);
+    const daThung = Math.round(daM3 / 0.018);
+
+    document.getElementById('resXiBao').textContent = `${xiCeil} bao`;
+    document.getElementById('resXiTan').textContent = `(${xiBao.toFixed(1)} bao ~ ${xiTon.toFixed(2)} tấn)`;
+    document.getElementById('resCatM3').textContent = `${catM3.toFixed(2)} m³`;
+    document.getElementById('resCatThung').textContent = `~ ${catThung} thùng 18L`;
+
+    if (isConcrete) {
+      document.getElementById('resDaM3').textContent = `${daM3.toFixed(2)} m³`;
+      document.getElementById('resDaThung').textContent = `~ ${daThung} thùng 18L`;
+    }
+
+    document.getElementById('resBatchHalf').textContent = `${Math.ceil(xiBao * 2)} mẻ (0.5 bao)`;
+    document.getElementById('resBatchFull').textContent = `hoặc ${xiCeil} mẻ (1 bao)`;
+
+    let msg = `GỌI VẬT TƯ CÔNG TRÌNH:\n`;
+    msg += `- Hạng mục: ${labelName} (${vol.toFixed(2)} m³${loss > 0 ? ', đã cộng ' + loss + '% hao hụt' : ''})\n`;
+    msg += `- Tỷ lệ trộn (thùng 18L): ${ratioText}\n`;
+    msg += `-------------------------\n`;
+    msg += `1. Xi măng: ${xiCeil} bao (50kg)\n`;
+    msg += `2. Cát: ${catM3.toFixed(2)} m³\n`;
+    if (isConcrete) {
+      msg += `3. Đá 1x2: ${daM3.toFixed(2)} m³\n`;
+    }
+    document.getElementById('zaloText').textContent = msg;
+  }
+
+  function copyZaloText() {
+    const text = document.getElementById('zaloText').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    });
+  }
+
+  renderLookupTables();
+  loadSiteMix();
+  calculateMaterials();
+</script>
+</body>
+</html>
