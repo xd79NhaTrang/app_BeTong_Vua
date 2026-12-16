@@ -318,10 +318,10 @@
       background: #b45309;
     }
 
-    /* Print Sheet Preview Box */
+    /* Print Sheet Preview Box (Tông trắng đen chuẩn in) */
     .print-sheet-box {
       margin-top: 16px;
-      border: 2px solid var(--primary);
+      border: 2px solid #0f172a;
       border-radius: 10px;
       padding: 14px;
       background: #fff;
@@ -337,7 +337,7 @@
     }
 
     .print-sheet-header h3 {
-      color: var(--primary);
+      color: #000;
       font-size: 1.05rem;
       text-transform: uppercase;
     }
@@ -353,17 +353,41 @@
     .project-title-row label {
       font-size: 0.85rem;
       font-weight: bold;
-      color: var(--muted);
+      color: #0f172a;
     }
 
     .project-title-row input {
       flex: 1;
       min-width: 200px;
       padding: 7px 10px;
-      border: 1.5px solid var(--border);
+      border: 1.5px solid #64748b;
       border-radius: 6px;
       font-weight: bold;
       font-size: 0.92rem;
+      color: #000;
+    }
+
+    /* Bảng phiếu in tông trắng đen */
+    .print-sheet-box th {
+      background: #e5e7eb;
+      color: #000;
+      border: 1px solid #000;
+    }
+
+    .print-sheet-box td {
+      border: 1px solid #000;
+      color: #000;
+      background: #fff !important;
+    }
+
+    .print-sheet-box .mac-cell {
+      background: #f3f4f6 !important;
+      color: #000 !important;
+    }
+
+    .print-sheet-box .val-highlight {
+      color: #000 !important;
+      font-size: 1.08rem;
     }
 
     .btn-del-row {
@@ -397,6 +421,39 @@
       background: #fee2e2;
       color: var(--danger);
       border-color: #fca5a5;
+    }
+
+    /* Khung hiển thị ảnh xuất ra để lưu trên điện thoại */
+    .exported-img-wrap {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 2px dashed #0f172a;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .exported-img-wrap.active {
+      display: block;
+    }
+
+    .exported-img-tip {
+      font-size: 0.88rem;
+      font-weight: bold;
+      color: #0f172a;
+      margin-bottom: 10px;
+      background: #fef3c7;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #f59e0b;
+    }
+
+    .exported-img-wrap img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #000;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
     }
 
     /* Calculator Form */
@@ -556,12 +613,21 @@
     }
 
     .btn-export-img {
-      background: var(--primary);
+      background: #0f172a;
       color: #fff;
-      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.25);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
     }
 
     .btn-export-img:hover {
+      background: #334155;
+    }
+
+    .btn-share-img {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-share-img:hover {
       background: #1e40af;
     }
 
@@ -670,7 +736,7 @@
     <div class="card">
       <div class="card-title">
         <span>C. Tinh chỉnh thực tế tại công trình & Xuất phiếu ảnh</span>
-        <span class="badge">Tự động lưu trên máy</span>
+        <span class="badge">Bản in trắng đen</span>
       </div>
       <p class="note" style="margin-bottom:10px;">
         - Điều chỉnh số thùng thực tế bên dưới rồi bấm <strong>➕ Thêm vào phiếu</strong> để đưa xuống bảng phiếu cho công nhân xem.
@@ -735,7 +801,7 @@
         </div>
       </div>
 
-      <!-- Bảng Phiếu Xuất Ảnh Dành Cho Công Nhân -->
+      <!-- Bảng Phiếu Xuất Ảnh Dành Cho Công Nhân (Tông Trắng Đen) -->
       <div class="print-sheet-box" id="printSheetBox">
         <div class="print-sheet-header">
           <h3>📋 BẢNG TỶ LỆ TRỘN ÁP DỤNG TẠI CÔNG TRÌNH</h3>
@@ -763,13 +829,22 @@
           </table>
         </div>
 
-        <p class="note" style="margin-top:10px; font-weight:bold; color:#0f172a;">
+        <p class="note" style="margin-top:10px; font-weight:bold; color:#000;">
           * Đong bằng thùng sơn 18 lít gạt bằng miệng.
         </p>
       </div>
 
       <div class="actions">
-        <button class="btn btn-export-img" onclick="exportSheetImage()">📸 Xuất Ảnh Phiếu Cấp Phối (Tải về)</button>
+        <button class="btn btn-export-img" onclick="exportSheetImage(false)">📸 Xuất Ảnh Trắng Đen (Tải về)</button>
+        <button class="btn btn-share-img" onclick="exportSheetImage(true)">📤 Gửi / Chia Sẻ Ảnh (Zalo)</button>
+      </div>
+
+      <!-- Khung ảnh xem trước trực tiếp trên điện thoại -->
+      <div class="exported-img-wrap" id="exportedImgWrap">
+        <div class="exported-img-tip">
+          📱 Trên điện thoại (Zalo / iPhone): Nếu máy chưa tự tải, hãy <strong>nhấn giữ vào ảnh bên dưới → chọn "Lưu ảnh"</strong> hoặc <strong>"Gửi cho bạn bè"</strong>.
+        </div>
+        <img id="exportedPreviewImg" alt="Phiếu cấp phối công trình trắng đen" />
       </div>
     </div>
   </div>
@@ -897,7 +972,7 @@
     const toast = document.getElementById('toast');
     toast.textContent = msg;
     toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 2200);
+    setTimeout(() => toast.classList.remove('show'), 2500);
   }
 
   function switchTab(tab, btn) {
@@ -1072,6 +1147,7 @@
     printSheetItems = [];
     savePrintSheet();
     renderPrintSheet();
+    document.getElementById('exportedImgWrap').classList.remove('active');
     showToast('Đã xóa sạch danh sách phiếu!');
   }
 
@@ -1104,18 +1180,13 @@
     }).join('');
   }
 
-  /* XUẤT ẢNH PNG TỪ CANVAS (CHẠY OFFLINE TRÊN MỌI ĐIỆN THOẠI & MÁY TÍNH) */
-  function exportSheetImage() {
-    if (printSheetItems.length === 0) {
-      showToast('Vui lòng thêm ít nhất 1 cấp phối vào phiếu trước khi xuất ảnh!');
-      return;
-    }
-
+  /* VẼ CANVAS TÔNG TRẮNG ĐEN CHUẨN IN LASER + HỖ TRỢ TẢI/LƯU TRÊN ĐIỆN THOẠI */
+  function buildBlackWhiteCanvas() {
     const projectName = document.getElementById('printProjectName').value.trim();
-    const scale = 2; // Độ nét cao (Retina)
+    const scale = 2; // Độ nét cao 2x
     const width = 920;
     const padX = 36;
-    const headerH = projectName ? 132 : 98;
+    const headerH = projectName ? 126 : 92;
     const tableHeaderH = 52;
     const rowH = 54;
     const rowsTotalH = printSheetItems.length * rowH;
@@ -1128,36 +1199,41 @@
     const ctx = canvas.getContext('2d');
     ctx.scale(scale, scale);
 
-    // Nền trắng toàn phiếu
+    // 1. Nền trắng tuyệt đối (tiết kiệm mực in trắng đen)
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, width, height);
 
-    // Khung viền ngoài màu xanh đậm
-    ctx.strokeStyle = '#1e3a8a';
-    ctx.lineWidth = 4;
-    ctx.strokeRect(14, 14, width - 28, height - 28);
+    // 2. Khung viền ngoài màu đen sắc nét
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(16, 16, width - 32, height - 32);
 
-    // Dải tiêu đề trên cùng
-    ctx.fillStyle = '#1e3a8a';
-    ctx.fillRect(14, 14, width - 28, 62);
-
-    ctx.fillStyle = '#ffffff';
+    // 3. Tiêu đề phiếu (nền trắng, chữ đen đậm, gạch chân đôi)
+    ctx.fillStyle = '#000000';
     ctx.font = 'bold 23px Arial, Helvetica, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('BẢNG TỶ LỆ TRỘN ÁP DỤNG TẠI CÔNG TRÌNH', width / 2, 45);
+    ctx.fillText('BẢNG TỶ LỆ TRỘN ÁP DỤNG TẠI CÔNG TRÌNH', width / 2, 46);
 
-    // Tên công trình / Khu vực (nếu có nhập)
-    let tableStartY = 94;
+    // Đường kẻ ngang dưới tiêu đề
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(padX, 72);
+    ctx.lineTo(width - padX, 72);
+    ctx.stroke();
+
+    // 4. Tên công trình / Khu vực (nếu có nhập)
+    let tableStartY = 88;
     if (projectName) {
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle = '#000000';
       ctx.font = 'bold 18px Arial, Helvetica, sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText('Công trình / Khu vực: ' + projectName, padX, 102);
-      tableStartY = 128;
+      ctx.fillText('Công trình / Khu vực: ' + projectName, padX, 96);
+      tableStartY = 120;
     }
 
-    // Cấu trúc 5 cột chính (bỏ cột Xóa)
+    // 5. Bảng 5 cột chính (trắng đen hoàn toàn)
     const tableW = width - padX * 2;
     const cols = [
       { label: 'STT', w: 70 },
@@ -1167,37 +1243,32 @@
       { label: 'Đá 1x2 (thùng 18L)', w: 184 }
     ];
 
-    // Vẽ Header của bảng
+    // Header của bảng: nền xám rất nhạt (#e5e7eb) để in laser không bị lem đen
     let curX = padX;
-    ctx.fillStyle = '#1d4ed8';
+    ctx.fillStyle = '#e5e7eb';
     ctx.fillRect(padX, tableStartY, tableW, tableHeaderH);
 
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#000000';
     ctx.font = 'bold 17px Arial, Helvetica, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
     cols.forEach(col => {
       ctx.fillText(col.label, curX + col.w / 2, tableStartY + tableHeaderH / 2);
-      ctx.strokeStyle = '#93c5fd';
+      ctx.strokeStyle = '#000000';
       ctx.lineWidth = 1.5;
       ctx.strokeRect(curX, tableStartY, col.w, tableHeaderH);
       curX += col.w;
     });
 
-    // Vẽ từng dòng dữ liệu
+    // Dòng dữ liệu: nền trắng, chữ đen tuyền cỡ lớn
     printSheetItems.forEach((item, idx) => {
       const y = tableStartY + tableHeaderH + idx * rowH;
       const isBt = item.type === 'Bê tông';
       curX = padX;
 
-      // Nền xen kẽ
-      ctx.fillStyle = idx % 2 === 1 ? '#f8fafc' : '#ffffff';
+      ctx.fillStyle = '#ffffff';
       ctx.fillRect(padX, y, tableW, rowH);
-
-      // Nền nổi bật cho cột Loại & Mác
-      ctx.fillStyle = '#eff6ff';
-      ctx.fillRect(padX + cols[0].w, y, cols[1].w, rowH);
 
       const cellTexts = [
         String(idx + 1),
@@ -1208,82 +1279,115 @@
       ];
 
       cols.forEach((col, cIdx) => {
-        if (cIdx === 1) {
-          ctx.fillStyle = '#1e3a8a';
-          ctx.font = 'bold 18px Arial, Helvetica, sans-serif';
-        } else if (cIdx === 3 || (cIdx === 4 && isBt)) {
-          ctx.fillStyle = '#b45309';
-          ctx.font = 'bold 20px Arial, Helvetica, sans-serif';
-        } else {
-          ctx.fillStyle = '#0f172a';
-          ctx.font = 'bold 18px Arial, Helvetica, sans-serif';
-        }
+        ctx.fillStyle = '#000000';
+        ctx.font = (cIdx === 3 || (cIdx === 4 && isBt))
+          ? 'bold 20px Arial, Helvetica, sans-serif'
+          : 'bold 18px Arial, Helvetica, sans-serif';
 
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(cellTexts[cIdx], curX + col.w / 2, y + rowH / 2);
 
-        ctx.strokeStyle = '#cbd5e1';
+        ctx.strokeStyle = '#000000';
         ctx.lineWidth = 1.5;
         ctx.strokeRect(curX, y, col.w, rowH);
         curX += col.w;
       });
     });
 
-    // Viền bao ngoài toàn bộ bảng
-    ctx.strokeStyle = '#1e3a8a';
+    // Viền bao ngoài bảng đậm
+    ctx.strokeStyle = '#000000';
     ctx.lineWidth = 2.5;
     ctx.strokeRect(padX, tableStartY, tableW, tableHeaderH + rowsTotalH);
 
-    // Dòng ghi chú dưới bảng
+    // 6. Ghi chú & ngày xuất
     const noteY = tableStartY + tableHeaderH + rowsTotalH + 28;
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = '#000000';
     ctx.font = 'bold 16px Arial, Helvetica, sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText('* Đong bằng thùng sơn 18 lít gạt bằng miệng.', padX, noteY);
 
-    // Ngày xuất phiếu góc phải dưới
     const now = new Date();
     const dateStr = `Ngày xuất: ${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
-    ctx.fillStyle = '#475569';
     ctx.font = 'italic 15px Arial, Helvetica, sans-serif';
     ctx.textAlign = 'right';
     ctx.fillText(dateStr, width - padX, noteY);
 
-    // Chữ ký dưới cùng
+    // 7. Chữ ký
     const signY = noteY + 46;
-    ctx.fillStyle = '#0f172a';
     ctx.font = 'bold 16px Arial, Helvetica, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('Tổ trưởng thi công', padX + 140, signY);
     ctx.fillText('Kỹ thuật giám sát', width - padX - 140, signY);
 
-    // Tạo file ảnh và tải về máy
     const safeName = projectName
       ? projectName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_|_$/g, '')
       : 'Phieu_Cap_Phoi_Cong_Trinh';
-    const fileName = `${safeName || 'Phieu_Cap_Phoi'}.png`;
 
-    canvas.toBlob(blob => {
-      if (!blob) {
-        const dataUrl = canvas.toDataURL('image/png');
-        const link = document.createElement('a');
-        link.download = fileName;
-        link.href = dataUrl;
-        link.click();
-        showToast('Đã tải ảnh phiếu cấp phối về máy!');
-        return;
+    return {
+      canvas,
+      fileName: `${safeName || 'Phieu_Cap_Phoi'}.png`
+    };
+  }
+
+  function dataURLToBlob(dataURL) {
+    const parts = dataURL.split(';base64,');
+    const contentType = parts[0].split(':')[1];
+    const raw = window.atob(parts[1]);
+    const rawLength = raw.length;
+    const uInt8Array = new Uint8Array(rawLength);
+    for (let i = 0; i < rawLength; ++i) {
+      uInt8Array[i] = raw.charCodeAt(i);
+    }
+    return new Blob([uInt8Array], { type: contentType });
+  }
+
+  async function exportSheetImage(tryShare) {
+    if (printSheetItems.length === 0) {
+      showToast('Vui lòng thêm ít nhất 1 cấp phối vào phiếu!');
+      return;
+    }
+
+    const { canvas, fileName } = buildBlackWhiteCanvas();
+    const dataUrl = canvas.toDataURL('image/png');
+
+    // Luôn hiển thị ảnh ngay trên màn hình để điện thoại (Zalo/iPhone) nhấn giữ lưu được ngay
+    const wrap = document.getElementById('exportedImgWrap');
+    const previewImg = document.getElementById('exportedPreviewImg');
+    previewImg.src = dataUrl;
+    wrap.classList.add('active');
+
+    // Nếu bấm nút Chia sẻ trên điện thoại -> gọi hộp thoại Share gốc (gửi thẳng Zalo/Lưu ảnh)
+    if (tryShare && navigator.share) {
+      try {
+        const blob = dataURLToBlob(dataUrl);
+        const file = new File([blob], fileName, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: 'Phiếu cấp phối công trình'
+          });
+          showToast('Đã mở chia sẻ ảnh!');
+          return;
+        }
+      } catch (err) {
+        // Nếu người dùng hủy chia sẻ hoặc trình duyệt không hỗ trợ thì rơi xuống bên dưới
       }
-      const url = URL.createObjectURL(blob);
+    }
+
+    // Kích hoạt tải file xuống cho trình duyệt Chrome / Edge / Safari / Máy tính
+    try {
       const link = document.createElement('a');
       link.download = fileName;
-      link.href = url;
+      link.href = dataUrl;
+      link.target = '_blank';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-      showToast('Đã tải ảnh phiếu cấp phối về máy!');
-    }, 'image/png');
+    } catch (e) {}
+
+    wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    showToast('Đã tạo ảnh trắng đen! Nhấn giữ vào ảnh để lưu nếu máy chưa tự tải.');
   }
 
   /* TAB 2: TÍNH VẬT TƯ */
